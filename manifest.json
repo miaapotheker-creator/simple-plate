@@ -1,0 +1,9 @@
+{
+  "name": "Simple Plate",
+  "short_name": "Simple Plate",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8faf7",
+  "theme_color": "#6c806b",
+  "icons": []
+}

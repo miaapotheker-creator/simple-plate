@@ -46,7 +46,7 @@
     function load(){try{return {...starter,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return starter}}
     function save(){localStorage.setItem(KEY,JSON.stringify(state));window.dispatchEvent(new CustomEvent('simpleplate:state-changed'))}
     function mealsToday(){const day=state.days[todayKey()]||[];return day.map(id=>state.meals.find(m=>m.id===id)).filter(Boolean)}
-    function money(n){return Math.round(Number(n)||0).toLocaleString()}
+    function money(n){return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:1})}
     function el(id){return document.getElementById(id)}
     function toast(text){el('toast').textContent=text;el('toast').classList.add('show');setTimeout(()=>el('toast').classList.remove('show'),2200)}
     function addMealToday(id){state.days[todayKey()]??=[];state.days[todayKey()].push(id);save();render();toast('Added to today')}
